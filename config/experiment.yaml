@@ -1,0 +1,60 @@
+# ─────────────────────────────────────────────
+#  Experiment Configuration
+#  Edit this file before running any notebooks.
+# ─────────────────────────────────────────────
+
+experiment:
+  name: "my-experiment"
+  description: "Brief description of what you are testing and why"
+
+  # Labels that appear in your data for each group
+  control_label: "control"
+  variant_label: "variant"
+
+  # ── Statistical parameters ──────────────────
+  # alpha: the significance level (Type I error rate).
+  #   Standard value is 0.05 — meaning you accept a 5% chance of a false positive.
+  alpha: 0.05
+
+  # power: statistical power (1 - Type II error rate).
+  #   Standard value is 0.80 — meaning you want an 80% chance of detecting a real effect.
+  power: 0.80
+
+  # baseline_conversion_rate: your control group's expected conversion rate.
+  #   Example: if ~10% of users currently convert, enter 0.10
+  baseline_conversion_rate: 0.10
+
+  # minimum_detectable_effect (MDE): the smallest lift that would be worth acting on.
+  #   This is ABSOLUTE — e.g., 0.02 means detecting a move from 10% → 12%.
+  #   Smaller MDE = larger required sample size.
+  minimum_detectable_effect: 0.02
+
+  # expected_split: fraction of traffic going to control (default 50/50)
+  expected_split: 0.50
+
+  # ── Data source ─────────────────────────────
+  # Set to "csv" or "mssql"
+  data_source: "csv"
+
+  # Path to your CSV file (used when data_source = "csv")
+  data_path: "data/raw/experiment_data.csv"
+
+  # MS SQL Server connection (used when data_source = "mssql")
+  # Leave as-is if using CSV.
+  mssql:
+    server: "your-server-name"
+    database: "your-database"
+    # Uses Windows Authentication (trusted connection) by default.
+    # Set to false and add username/password if using SQL auth.
+    trusted_connection: true
+    # username: ""
+    # password: ""
+    query: "sql/01_experiment_assignment.sql"
+
+  # ── Column names in your data ────────────────
+  # Update these to match the actual column names in your dataset.
+  columns:
+    user_id: "user_id"
+    variant: "variant"
+    converted: "converted"
+    date: "date"
